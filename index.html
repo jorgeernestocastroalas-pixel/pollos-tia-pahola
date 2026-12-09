@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#641b2b">
+  <title>Menú Navideño 2026 | Pollos Tía Pahola</title>
+  <meta name="description" content="Menú Navideño y Fin de Año 2026 de Pollos Tía Pahola. Sabor casero que te hace volver.">
+  <style>
+    :root{--wine:#641b2b;--wine2:#42121e;--gold:#d6ad58;--cream:#fff8ed;--ink:#342329}
+    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    header{background:linear-gradient(135deg,var(--wine2),var(--wine));color:#fff;text-align:center;padding:22px 14px 30px;border-bottom:4px solid var(--gold)}
+    .cover{width:min(100%,900px);max-height:390px;object-fit:contain;border-radius:14px;display:block;margin:0 auto 18px}
+    h1{font-family:Georgia,serif;font-size:clamp(1.65rem,5vw,2.7rem);margin:8px 0;color:#f6dfaa}
+    .tagline{margin:6px 0;color:#fff4dc}.year{color:var(--gold);font-weight:700;letter-spacing:.12em}
+    main{max-width:1100px;margin:auto;padding:26px 14px 40px}.intro{text-align:center;margin:0 auto 24px}.intro h2{color:var(--wine);font-family:Georgia,serif}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .product{background:#fff;border:1px solid #eadcc8;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px #4a1b2410;display:flex;flex-direction:column}
+    .photo{aspect-ratio:1/1;background:#f3eadc;display:grid;place-items:center;overflow:hidden}
+    .photo img{width:100%;height:100%;object-fit:contain}
+    .no-photo{color:#927f70;font-size:.85rem;padding:12px;text-align:center}
+    .details{padding:12px;display:flex;flex:1;flex-direction:column;gap:8px}
+    .details h3{font-family:Georgia,serif;color:var(--wine);font-size:1rem;line-height:1.25;margin:0}
+    .price{font-weight:800;color:#8b5a18}.actions{margin-top:auto;display:grid;gap:7px}
+    button,.wa{border:0;border-radius:9px;padding:10px 12px;font-weight:700;font-size:.9rem;text-align:center;text-decoration:none;cursor:pointer}
+    .more{background:#f2e7d5;color:var(--wine)}.wa{background:#176b43;color:#fff}
+    footer{background:var(--wine2);color:#fff;text-align:center;padding:25px 15px;border-top:4px solid var(--gold)}
+    footer strong{color:#f6dfaa}footer p{margin:7px 0}
+    .modal{position:fixed;inset:0;background:#16090dcc;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+    .modal.open{display:flex}.dialog{background:var(--cream);width:min(100%,520px);max-height:92vh;overflow:auto;border-radius:16px;padding:16px;position:relative}
+    .close{position:absolute;right:12px;top:12px;background:var(--wine);color:#fff;width:38px;height:38px;border-radius:50%;font-size:1.2rem}
+    .dialog img{width:100%;max-height:330px;object-fit:contain;background:#f3eadc;border-radius:10px}
+    .dialog h2{color:var(--wine);font-family:Georgia,serif;padding-right:42px}
+    .price-options{display:grid;gap:8px;margin:12px 0}.price-options button{background:#f0e2cd;color:var(--wine);border:1px solid #dfc99f}
+    .price-options button.selected{background:var(--wine);color:#fff}
+    .contact-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+    .status{text-align:center;color:#77665c;padding:24px;grid-column:1/-1}
+    @media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.details{padding:15px}.details h3{font-size:1.12rem}}
+  </style>
+</head>
+<body>
+<header>
+  <img class="cover" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhf8GGDJ81TYACFfZAzm_uyAx4D7OjxoFFJ5w5HrwsazSK15qxHk5s2MySbUFFY6yZEKkI9emQG5gsI187n2ifemhO8aO4ksb8TLkAEqeJDjS6wKymGaR9XerAL0pFVCngkHrRdq0__wVvFxVVKq5_qvUf8J9U1vBADB3nc11wGEMLAK2LtHn3x-8RSQIs/s2000/1001622830.jpg" alt="Portada de Pollos Tía Pahola">
+  <div class="year">TEMPORADA 2026</div>
+  <h1>Menú Navideño y Fin de Año</h1>
+  <p class="tagline">Sabor casero que te hace volver · Hecho con amor para ti</p>
+</header>
+<main>
+  <section class="intro"><h2>Nuestro menú</h2><p>Preparado con cariño para compartir en tus momentos especiales.</p></section>
+  <section id="products" class="grid" aria-live="polite"><p class="status">Cargando el menú…</p></section>
+</main>
+<footer>
+  <p><strong>Pollos Tía Pahola</strong></p><p>Atención: Karen Villeda</p>
+  <p>Sabor casero que te hace volver</p>
+  <p>Pedidos por WhatsApp: 3327-0498 · 3258-3969</p>
+</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="dialog">
+    <button class="close" id="close" aria-label="Cerrar">×</button>
+    <img id="modal-image" alt="">
+    <h2 id="modal-title"></h2><div id="modal-prices" class="price-options"></div>
+    <div class="contact-options">
+      <a class="wa" id="wa1" target="_blank" rel="noopener">WhatsApp 3327-0498</a>
+      <a class="wa" id="wa2" target="_blank" rel="noopener">WhatsApp 3258-3969</a>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+  const SHEET_ID = '14z2EHPmb1lkqxCCNssYsPPFyVV8RF3ADSsTl5dwH2ro';
+  const SHEET_NAME = 'PRODUCTOS';
+  const PHONE_NUMBERS = ['50433270498','50432583969'];
+  const root = document.getElementById('products');
+  const modal = document.getElementById('modal');
+  let selected = null;
+  const money = v => {
+    const n = Number(String(v ?? '').replace(/[^0-9.]/g,''));
+    return Number.isFinite(n) && n > 0 ? 'L ' + n.toLocaleString('es-HN') : '';
+  };
+  const clean = v => String(v ?? '').trim();
+  const escapeHtml = s => clean(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function parseGviz(raw) {
+    const json = JSON.parse(raw.substring(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+    return (json.table.rows || []).map(row => (row.c || []).map(cell => cell ? (cell.f ?? cell.v ?? '') : ''));
+  }
+  function waLink(phone, product, price) {
+    const message = 'Hola, quiero hacer un pedido de ' + product + (price ? ' por ' + price : '') + '.';
+    return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(message);
+  }
+  function openProduct(p) {
+    selected = p;
+    document.getElementById('modal-title').textContent = p.name;
+    const img = document.getElementById('modal-image');
+    img.src = p.image || '';
+    img.alt = p.name;
+    const prices = document.getElementById('modal-prices');
+    prices.innerHTML = '';
+    const options = p.prices.length ? p.prices : [''];
+    options.forEach((price,i) => {
+      const b = document.createElement('button');
+      b.textContent = price ? price : 'Consultar precio';
+      if (i === 0) b.classList.add('selected');
+      b.addEventListener('click', () => {
+        prices.querySelectorAll('button').forEach(x=>x.classList.remove('selected'));
+        b.classList.add('selected');
+        selected.price = price;
+        updateLinks();
+      });
+      prices.appendChild(b);
+    });
+    selected.price = options[0];
+    updateLinks();
+    modal.classList.add('open');
+  }
+  function updateLinks() {
+    document.getElementById('wa1').href = waLink(PHONE_NUMBERS[0],selected.name,selected.price);
+    document.getElementById('wa2').href = waLink(PHONE_NUMBERS[1],selected.name,selected.price);
+  }
+  function render(rows) {
+    const products = rows.slice(1).map(r => ({
+      id:clean(r[0]), name:clean(r[1]), image:clean(r[2]),
+      prices:[r[3],r[4],r[5]].map(money).filter(Boolean)
+    })).filter(p => p.id || p.name);
+    root.innerHTML = '';
+    if (!products.length) {
+      root.innerHTML = '<p class="status">Todavía no hay productos disponibles. Vuelve pronto.</p>';
+      return;
+    }
+    products.forEach(p => {
+      const card = document.createElement('article');
+      card.className = 'product';
+      const firstPrice = p.prices[0] || 'Consultar precio';
+      card.innerHTML = '<div class="photo">' + (p.image ? '<img loading="lazy" src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.name) + '">' : '<span class="no-photo">Fotografía próximamente</span>') + '</div>' +
+        '<div class="details"><h3>' + escapeHtml(p.name || 'Producto') + '</h3><div class="price">' + escapeHtml(firstPrice) + (p.prices.length > 1 ? ' · varias opciones' : '') + '</div><div class="actions"><button class="more" type="button">Ver detalles y precios</button></div></div>';
+      card.querySelector('button').addEventListener('click',()=>openProduct(p));
+      root.appendChild(card);
+    });
+  }
+  async function load() {
+    try {
+      const url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?sheet=' + encodeURIComponent(SHEET_NAME) + '&tqx=out:json';
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('No se pudo consultar la hoja');
+      render(parseGviz(await response.text()));
+    } catch (e) {
+      root.innerHTML = '<p class="status">No pudimos cargar el menú en este momento. Por favor, intenta nuevamente más tarde o contáctanos por WhatsApp.</p>';
+    }
+  }
+  document.getElementById('close').addEventListener('click',()=>modal.classList.remove('open'));
+  modal.addEventListener('click',e=>{if(e.target===modal) modal.classList.remove('open')});
+  load();
+})();
+</script>
+</body>
+</html>
